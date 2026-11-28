@@ -3,7 +3,7 @@
 Usage:  python -m training.train
 """
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.request import urlretrieve
 
@@ -50,7 +50,7 @@ def main():
     model = build_pipeline().fit(X_tr, y_tr)
     auc = roc_auc_score(y_te, model.predict_proba(X_te)[:, 1])
 
-    version = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
+    version = datetime.now(UTC).strftime("%Y%m%d%H%M")
     MODEL_DIR.mkdir(exist_ok=True)
     joblib.dump(model, MODEL_DIR / "model.joblib")
     meta = {
